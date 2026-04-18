@@ -1,0 +1,30 @@
+{
+  "surahs": [
+    {
+      "number": 1,
+      "nameArabic": "ٱلْفَاتِحَة",
+      "nameEnglish": "Al-Fatihah",
+      "ayahs": [
+        { "n": 1, "ar": "بِسْمِ ٱللّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "en": "In the name of Allah, the Most Compassionate, Most Merciful." },
+        { "n": 2, "ar": "ٱلْحَمْدُ لِلّٰهِ رَبِّ ٱلْعَٰلَمِينَ", "en": "All praise is for Allah—Lord of all worlds," },
+        { "n": 3, "ar": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "en": "the Most Compassionate, Most Merciful," },
+        { "n": 4, "ar": "مَٰلِكِ يَوْمِ ٱلدِّينِ", "en": "Master of the Day of Judgment." },
+        { "n": 5, "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "en": "You ˹alone˺ we worship and You ˹alone˺ we ask for help." },
+        { "n": 6, "ar": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "en": "Guide us along the Straight Path," },
+        { "n": 7, "ar": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّالِّينَ", "en": "the Path of those You have blessed—not those You are displeased with, or those who are astray." }
+      ]
+    },
+    {
+      "number": 112,
+      "nameArabic": "ٱلْإِخْلَاص",
+      "nameEnglish": "Al-Ikhlas",
+      "ayahs": [
+        { "n": 1, "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ", "en": "Say, “He is Allah—One ˹and Indivisible˺;" },
+        { "n": 2, "ar": "ٱللَّهُ ٱلصَّمَدُ", "en": "Allah—the Sustainer ˹needed by all˺." },
+        { "n": 3, "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "en": "He has never had offspring, nor was He born." },
+        { "n": 4, "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ", "en": "And there is none comparable to Him.”" }
+      ]
+    }
+  ]
+}
+

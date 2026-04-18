@@ -1,0 +1,9 @@
+{
+  "presets": [
+    { "title": "SubhanAllah", "target": 33 },
+    { "title": "Alhamdulillah", "target": 33 },
+    { "title": "Allahu Akbar", "target": 34 },
+    { "title": "Astaghfirullah", "target": 100 }
+  ]
+}
+

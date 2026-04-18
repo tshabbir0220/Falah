@@ -1,0 +1,77 @@
+# Codemagic: build a signed iOS IPA on macOS in the cloud (no local Mac).
+# Docs: https://docs.codemagic.io/yaml-quick-start/building-a-flutter-app/
+# iOS signing: https://docs.codemagic.io/code-signing-yaml/signing-ios/
+#
+# Before the first successful build:
+# 1) Enroll in the Apple Developer Program (required for signing / TestFlight).
+# 2) In Codemagic: Team settings → Integrations → connect App Store Connect API key
+#    (name it e.g. `codemagic` — must match `integrations.app_store_connect` below).
+# 3) Add environment variable CERTIFICATE_PRIVATE_KEY (see Codemagic “Automatic code signing”
+#    for iOS YAML) OR complete their certificate setup wizard for this app.
+# 4) Create an App ID / app record matching BUNDLE_ID in App Store Connect if you use TestFlight.
+#
+# Rename the integration slug in both places if you use a different name than `codemagic`.
+
+workflows:
+  ios-testflight:
+    name: iOS IPA (testing / TestFlight)
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: codemagic
+
+    environment:
+      ios_signing:
+        # App Store profile: upload to App Store Connect / TestFlight internal testing.
+        distribution_type: app_store
+        bundle_identifier: com.example.falah
+      vars:
+        BUNDLE_ID: com.example.falah
+        # Set in Codemagic UI → App → Environment variables after you create the app in ASC:
+        # APP_STORE_APPLE_ID: "1234567890"
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      # Uncomment and create this group in Codemagic with signing secrets if you use env-based setup:
+      # groups:
+      #   - ios_signing
+
+    scripts:
+      - name: Initialize keychain for codesigning
+        script: keychain initialize
+
+      - name: Fetch signing files from Apple (creates if missing)
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+
+      - name: Apply provisioning profiles to the Xcode project
+        script: xcode-project use-profiles
+
+      - name: Install Flutter dependencies
+        script: flutter pub get
+
+      - name: Install CocoaPods
+        script: cd ios && pod install
+
+      - name: Build iOS IPA
+        script: |
+          # Optional: bump build number from App Store Connect (set APP_STORE_APPLE_ID in Codemagic).
+          # BUILD_NUMBER=$(($(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID") + 1))
+          # flutter build ipa --release --build-number=$BUILD_NUMBER
+          flutter build ipa --release
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    # Optional: send the IPA to App Store Connect → TestFlight (configure integration + app record first).
+    # publishing:
+    #   app_store_connect:
+    #     auth: integration
+    #     submit_to_testflight: true
